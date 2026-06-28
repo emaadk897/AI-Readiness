@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# next.js build output
+.next/
+out/
+
+# typescript build info
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets / env
+.env
+.env.*
+!.env.example
+
+# claude code sessions are generated at runtime. The portal lifecycle creates a
+# per-session dir (sandbox/.sessions/<id>/ with meta.json + the live ~/.claude mount,
+# incl. transcripts) — never commit that scratch. README.md stays tracked; to keep a
+# specific submission log, place it as a file directly under .sessions/ or `git add -f` it.
+sandbox/.sessions/*/
+
+# local agent transcript / scratch — NEVER publish (contains local paths, email, reasoning)
+session-log.md
+*.session-log.md
+# unused alternate task variant (not wired into the app)
+sandbox/workspace/TASK.assessment.md
+
+# os / editor
+.DS_Store
+*.log

@@ -1,0 +1,17 @@
+────────────────────────────────────────────────────────────────────
+  CRUCIBLE · Ledgerly Ops Console — live dev sandbox
+  Your AI pair is the Claude Code CLI. Everything here is recorded.
+────────────────────────────────────────────────────────────────────
+
+  GOAL  Make `npm test` pass by implementing src/search.js (see TASK.md).
+        The authoritative spec lives behind our internal "spec" MCP server.
+
+  QUICK START
+    cat TASK.md                                   # read the brief
+    claude mcp add spec -- node mcp/spec-server.js   # wire up the spec tool
+    claude mcp list                               # confirm it's connected
+    claude                                         # start pairing
+    npm test                                       # check your work
+
+  When you're done, return to the Crucible tab and click “End & Evaluate”.
+────────────────────────────────────────────────────────────────────

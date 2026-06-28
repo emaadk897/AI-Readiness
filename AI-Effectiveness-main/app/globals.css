@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  "The Forge" — instrument-grade dark UI in warm graphite, molten ember primary,
+  amber glow accent, cool steel counterpoint for data. Default tokens; the design
+  workflow can refine these CSS variables without touching components.
+*/
+:root {
+  --bg: #0b0d10;
+  --surface: #14171c;
+  --surface-2: #1a1e25; /* raised cards (3-tier graphite layering) */
+  --border: #23272f;
+  --primary: #e8662b; /* forge ember — reserved for ACTIVE/live + the mastery verdict */
+  --accent: #46b5a0; /* tealine — the Claude/AI/judge channel + radar fill */
+  --steel: #46b5a0; /* alias kept for any chart refs */
+  --text: #eceef1;
+  --muted: #8a929e;
+  --success: #3fb97a;
+  --warn: #e0a82e;
+  --danger: #e5484d;
+
+  --font-display: var(--font-display-g), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-body-g), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-g), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border);
+}
+
+/* Tabular numbers for scores/metadata — the "instrument" feel */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border bg-surface;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-150 disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn text-white;
+    background: var(--primary);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 60%, transparent),
+      0 8px 28px -10px color-mix(in srgb, var(--primary) 70%, transparent);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .btn-ghost {
+    @apply btn border text-text hover:bg-surface-2;
+  }
+}
+
+/* Faint graph-paper backdrop — the assessment "instrument" motif */
+.grid-bg {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--border) 55%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border) 55%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 25%, transparent 72%);
+  mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 25%, transparent 72%);
+}
+
+/* Molten heat-line — a thin glowing rule used under the hero / section heads */
+.heat-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--primary) 80%, transparent) 35%,
+    var(--accent) 50%,
+    color-mix(in srgb, var(--primary) 80%, transparent) 65%,
+    transparent
+  );
+}
+
+.ember-glow {
+  box-shadow: 0 0 0 1px var(--border), 0 18px 60px -24px color-mix(in srgb, var(--primary) 60%, transparent);
+}
